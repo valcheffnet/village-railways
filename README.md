@@ -8,7 +8,7 @@ Villages in Minecraft sit hundreds or sometimes thousands of blocks apart with n
 
 Players join with a normal vanilla client and don't need to install anything.
 
-This branch is Minecraft 26.3; the 26.2, 26.1, 1.21.11, 1.21.1 and 1.20.1 versions are on their own branches.
+This branch is Minecraft 26.4; the 26.3, 26.2, 26.1, 1.21.11, 1.21.1 and 1.20.1 versions are on their own branches.
 
 ## Screenshots
 
@@ -77,6 +77,8 @@ Plans for the next versions, in no set order:
 
 | Minecraft | Loader | Download | Needs |
 |---|---|---|---|
+| 26.4 | Fabric | [village-railways-fabric-1.1.0+26.4.jar](https://github.com/valcheffnet/village-railways/releases/download/v1.1.0/village-railways-fabric-1.1.0+26.4.jar) | Fabric Loader 0.20+, Fabric API, Java 25 |
+| 26.4 | NeoForge | [village-railways-neoforge-1.1.0+26.4.jar](https://github.com/valcheffnet/village-railways/releases/download/v1.1.0/village-railways-neoforge-1.1.0+26.4.jar) | NeoForge 26.4.0.16+, Java 25 |
 | 26.3 | Fabric | [village-railways-fabric-1.1.0+26.3.jar](https://github.com/valcheffnet/village-railways/releases/download/v1.1.0/village-railways-fabric-1.1.0+26.3.jar) | Fabric Loader 0.19+, Fabric API, Java 25 |
 | 26.3 | NeoForge | [village-railways-neoforge-1.1.0+26.3.jar](https://github.com/valcheffnet/village-railways/releases/download/v1.1.0/village-railways-neoforge-1.1.0+26.3.jar) | NeoForge 26.3.0.90+, Java 25 |
 | 26.3 | Paper | [village-railways-paper-1.1.0+26.3.jar](https://github.com/valcheffnet/village-railways/releases/download/v1.1.0/village-railways-paper-1.1.0+26.3.jar) | Paper 26.3, Java 25 |

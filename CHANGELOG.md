@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A small station with two tracks, with a small house, a platform on each side and a minecart dispenser for each track. It has a crossover at each end, so a cart that comes in on either track goes on to the far end, and the levers by the switches send it onto the other track.
+- Minecraft 26.4, for Fabric and NeoForge (2026-12-11).
 
 ### Changed
 
