@@ -173,10 +173,9 @@ public class StructurePredictor {
 
 	private StructureStart tryGenerate(StructureSet.StructureSelectionEntry entry, ChunkPos chunk) {
 		Structure structure = entry.structure().value();
-		StructureStart start = structure.generate(entry.structure(), level.dimension(), level.registryAccess(), generator,
+		return structure.generate(entry.structure(), level.dimension(), level.registryAccess(), generator,
 				generator.getBiomeSource(), climateSampler, randomState, level.getServer().getStructureTemplateManager(),
-				structureState.getLevelSeed(), chunk, 0, level, structure.biomes()::contains);
-		return start.isValid() ? start : null;
+				structureState.getLevelSeed(), chunk, level, structure.biomes()::contains);
 	}
 
 	private PredictedStructure toPrediction(StructureStart start, ChunkPos chunk) {

@@ -31,8 +31,8 @@ public class TerrainSampler {
 	}
 
 	public Column sample(int x, int z) {
-		int ground = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
-		int surface = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
+		int ground = generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+		int surface = generator.getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
 		return new Column(ground, surface > ground ? surface : HeightProfile.DRY);
 	}
 }

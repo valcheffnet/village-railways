@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -129,6 +130,6 @@ public final class ConfigSync {
 
 	static boolean canEdit(MinecraftServer server, ServerPlayer player) {
 		return server.isSingleplayerOwner(player.nameAndId())
-				|| Commands.hasPermission(Commands.LEVEL_ADMINS).test(player.createCommandSourceStack());
+				|| Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS).test(player.createCommandSourceStack());
 	}
 }

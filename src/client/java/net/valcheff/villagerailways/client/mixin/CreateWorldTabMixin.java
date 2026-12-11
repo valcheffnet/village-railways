@@ -28,10 +28,6 @@ abstract class CreateWorldTabMixin extends GridLayoutTab {
 	private static final int BUTTON_WIDTH = 44;
 	private static final int ROW = 3;
 
-	private CreateWorldTabMixin(Component title) {
-		super(title);
-	}
-
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void villageRailways$addSeaTubes(CreateWorldScreen screen, CallbackInfo info) {
 		boolean configured = RailwayConfig.load(Platform.get().configDir())

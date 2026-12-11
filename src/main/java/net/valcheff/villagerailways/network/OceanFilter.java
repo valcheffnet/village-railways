@@ -5,8 +5,8 @@ import java.util.List;
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /**
@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 public class OceanFilter implements NetworkPlanner.PathFilter {
 	private static final int STEP = 4;
 
-	private final BiomeResolver biomes;
+	private final NoiseBiomeResolver biomes;
 	private final int quartSeaLevel;
 	private final int maxCrossing;
 

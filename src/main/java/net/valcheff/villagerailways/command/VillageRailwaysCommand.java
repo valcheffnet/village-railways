@@ -19,12 +19,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -89,23 +90,23 @@ public final class VillageRailwaysCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(literal("villagerailways")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(literal("openland")
 						.executes(context -> openLand(context, true))
 						.then(literal("cancel")
 								.executes(context -> openLand(context, false))))
 				.then(literal("villages")
 						.executes(context -> listVillages(context, DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(16, 20000))
-								.executes(context -> listVillages(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(16, 20000))
+								.executes(context -> listVillages(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("verify")
 						.executes(context -> verify(context, DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(16, 5000))
-								.executes(context -> verify(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(16, 5000))
+								.executes(context -> verify(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("profile")
 						.executes(context -> profile(context, 1))
-						.then(argument("n", IntegerArgumentType.integer(1, 100))
-								.executes(context -> profile(context, IntegerArgumentType.getInteger(context, "n")))))
+						.then(argument("n", IntegerArgument.integer(1, 100))
+								.executes(context -> profile(context, IntegerArgument.getInteger(context, "n")))))
 				.then(literal("speed")
 						.executes(context -> {
 							boolean on = SpeedDisplay.toggle(context.getSource().getPlayerOrException());
@@ -115,37 +116,37 @@ public final class VillageRailwaysCommand {
 						}))
 				.then(literal("build")
 						.executes(context -> build(context, 1, false))
-						.then(argument("n", IntegerArgumentType.integer(1, 100))
-								.executes(context -> build(context, IntegerArgumentType.getInteger(context, "n"), false))))
+						.then(argument("n", IntegerArgument.integer(1, 100))
+								.executes(context -> build(context, IntegerArgument.getInteger(context, "n"), false))))
 				.then(literal("station")
 						.executes(context -> build(context, 1, true))
-						.then(argument("n", IntegerArgumentType.integer(1, 100))
-								.executes(context -> build(context, IntegerArgumentType.getInteger(context, "n"), true))))
+						.then(argument("n", IntegerArgument.integer(1, 100))
+								.executes(context -> build(context, IntegerArgument.getInteger(context, "n"), true))))
 				.then(literal("network")
 						.executes(context -> plan(context, DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(16, 20000))
-								.executes(context -> plan(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(16, 20000))
+								.executes(context -> plan(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("lines")
 						.executes(context -> listLines(context, DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(16, 20000))
-								.executes(context -> listLines(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(16, 20000))
+								.executes(context -> listLines(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("map")
 						.executes(context -> map(context, DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(16, 20000))
-								.executes(context -> map(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(16, 20000))
+								.executes(context -> map(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("mapitem")
 						.executes(context -> giveMap(context, NetworkMapItem.DEFAULT_RADIUS))
-						.then(argument("radius", IntegerArgumentType.integer(64, 16384))
-								.executes(context -> giveMap(context, IntegerArgumentType.getInteger(context, "radius")))))
+						.then(argument("radius", IntegerArgument.integer(64, 16384))
+								.executes(context -> giveMap(context, IntegerArgument.getInteger(context, "radius")))))
 				.then(literal("mapwall")
 						.executes(context -> giveMapWall(context, 3, NetworkMapItem.DEFAULT_RADIUS))
-						.then(argument("maps", IntegerArgumentType.integer(1, 5))
-								.executes(context -> giveMapWall(context, IntegerArgumentType.getInteger(context, "maps"),
+						.then(argument("maps", IntegerArgument.integer(1, 5))
+								.executes(context -> giveMapWall(context, IntegerArgument.getInteger(context, "maps"),
 										NetworkMapItem.DEFAULT_RADIUS))
-								.then(argument("radius", IntegerArgumentType.integer(64, 16384))
+								.then(argument("radius", IntegerArgument.integer(64, 16384))
 										.executes(context -> giveMapWall(context,
-												IntegerArgumentType.getInteger(context, "maps"),
-												IntegerArgumentType.getInteger(context, "radius")))))));
+												IntegerArgument.getInteger(context, "maps"),
+												IntegerArgument.getInteger(context, "radius")))))));
 	}
 
 	private static int openLand(CommandContext<CommandSourceStack> context, boolean open) {
@@ -570,7 +571,7 @@ public final class VillageRailwaysCommand {
 			Optional<PredictedStructure> predicted = predictor.firstAt(chunk);
 			ChunkAccess access = level.getChunk(chunk.x(), chunk.z(), ChunkStatus.STRUCTURE_STARTS);
 			Optional<StructureStart> actual = access.getAllStarts().values().stream()
-					.filter(start -> start.isValid() && predictor.wants(start.getStructure()))
+					.filter(start -> predictor.wants(start.getStructure()))
 					.findFirst();
 			if (actual.isPresent()) {
 				villages++;
